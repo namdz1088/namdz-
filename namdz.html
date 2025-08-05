@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Yêu Không Lối Thoát</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(45deg, pink, hotpink);
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+    }
+    #title {
+      text-align: center;
+      font-size: 40px;
+      color: white;
+      margin-top: 30px;
+    }
+    .question {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      font-size: 24px;
+    }
+    #yesBtn {
+      position: fixed; /* cố định để chạy loạn độc lập */
+      font-size: 22px;
+      padding: 12px 25px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: white;
+      color: hotpink;
+      transition: 0.3s;
+    }
+    #yesBtn:hover {
+      background-color: #ffd1dc;
+    }
+    #noBtn {
+      font-size: 22px;
+      padding: 12px 25px;
+      margin: 15px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: white;
+      color: hotpink;
+      transition: 0.3s;
+    }
+    #noBtn:hover {
+      background-color: #ffd1dc;
+    }
+    .heart {
+      position: fixed;
+      width: 30px;
+      height: 30px;
+      background: url('https://i.imgur.com/wOaP6bI.png') no-repeat center/cover;
+      animation: fall 4s linear infinite;
+    }
+    @keyframes fall {
+      0% {transform: translateY(-10%);}
+      100% {transform: translateY(110vh);}
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">Yêu Không Lối Thoát ❤️</h1>
+  <div class="question">
+    <p>Em yêu anh không?</p>
+    <button id="noBtn" onclick="no()">Không yêu 💔</button>
+  </div>
+  <button id="yesBtn">Có yêu ❤️</button>
+
+  <script>
+    document.documentElement.requestFullscreen?.();
+
+    // Rung máy (nếu hỗ trợ)
+    if (navigator.vibrate) setInterval(() => navigator.vibrate(500), 3000);
+
+    // Nút có yêu chạy trốn
+    const yesBtn = document.getElementById("yesBtn");
+    yesBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - yesBtn.clientWidth);
+      const y = Math.random() * (window.innerHeight - yesBtn.clientHeight);
+      yesBtn.style.left = `${x}px`;
+      yesBtn.style.top = `${y}px`;
+    });
+
+    // Nút không yêu
+    function no() {
+      alert("Sao lại không yêu? 😭");
+      const audio = new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3");
+      audio.play();
+      setTimeout(() => {
+        alert("Thôi không đùa nữa, yêu thật đấy! 😘");
+        showJumpscare();
+      }, 3000);
+    }
+
+    // Jumpscare
+    function showJumpscare() {
+      const img = document.createElement('img');
+      img.src = "https://i.imgur.com/1Q8ZQZy.png"; // Link ảnh jumpscare
+      img.style.position = 'fixed';
+      img.style.top = '0';
+      img.style.left = '0';
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.zIndex = '9999';
+      document.body.appendChild(img);
+      const scream = new Audio("https://www.myinstants.com/media/sounds/movie_1.mp3");
+      scream.play();
+    }
+
+    // Mưa tim
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }, 200);
+  </script>
+</body>
+</html>
